@@ -1,0 +1,2 @@
+# No runtime dependencies have been declared yet.
+# Add pinned, verified packages here after implementing the detection pipeline.
