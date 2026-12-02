@@ -1,115 +1,129 @@
 # AI-Powered Fake Number Plate Detection
 
-An image-based vehicle number plate recognition and verification project.
+An image-based vehicle number-plate recognition and verification project.
 
-> **Project status:** Documentation and repository setup are being improved. The current public repository does not yet contain enough implementation code or evidence to claim end-to-end detection, OCR accuracy, or fake-plate classification. Those capabilities should be documented only after they are implemented and tested.
+> **Current status:** The repository is at an early setup stage. The Python source files, model placeholder, plates placeholder, and spreadsheet placeholder currently contain no implementation or data. This README documents the project direction and does not claim that an end-to-end detection pipeline is already working.
 
-## Overview
+## Project objective
 
-The goal of this project is to explore a pipeline for detecting vehicle number plates from images, extracting the registration text, and validating the extracted value against configurable rules or an authorized reference dataset.
+Build a system that can process a vehicle image, locate its registration plate, extract the visible characters, and validate the result using configurable rules and, where legally authorized, a trusted reference source.
 
-## Intended workflow
+## Intended processing workflow
 
-1. **Image input** — provide a vehicle image.
+1. **Image input** — accept a supported vehicle image.
 2. **Plate localization** — identify the number-plate region.
-3. **Preprocessing** — crop, resize, denoise, and improve contrast where appropriate.
-4. **OCR** — extract the visible registration characters.
-5. **Validation** — check the extracted text against configurable format rules and, where legally authorized, a reference dataset.
-6. **Result reporting** — show the plate crop, extracted text, validation outcome, and any uncertainty.
+3. **Image preprocessing** — crop, resize, denoise, and improve contrast where appropriate.
+4. **Character recognition** — extract the visible registration text using OCR.
+5. **Validation** — check the extracted text against configurable registration-format rules.
+6. **Optional verification** — compare with a trusted and authorized reference dataset.
+7. **Result reporting** — present the plate crop, extracted text, confidence, and review status.
 
-A format mismatch or OCR failure is not, by itself, proof that a number plate is fake. Production verification requires reliable data sources, human review, and appropriate safeguards.
+A format mismatch or OCR failure is not, by itself, proof that a number plate is fake. Authenticity verification requires reliable evidence and should provide a human-review path.
 
-## Repository structure
+## Repository status
+
+The current root-level files are:
 
 ```text
 .
+├── .gitignore
 ├── README.md
 ├── requirements.txt
+├── docs/
+│   └── architecture.md
 ├── exp.py
 ├── number_plate.py
-├── model/
-└── plates/
+├── model
+├── plates
+└── plates_recognition_results.xlsx
 ```
 
-This reflects the files currently present in the repository. The `model/` and `plates/` entries should be populated with the intended model assets and sample data, or removed if they are not required.
+The following existing files are currently empty placeholders and need implementation or valid content:
+
+| File | Current state |
+|---|---|
+| `exp.py` | Empty Python file |
+| `number_plate.py` | Empty Python file |
+| `model` | Empty file; not yet a model directory or model artifact |
+| `plates` | Empty file; not yet a dataset directory |
+| `plates_recognition_results.xlsx` | Empty file; not a usable workbook |
+| `requirements.txt` | Documentation placeholder; dependencies are not yet declared |
+
+Keep the repository structure aligned with the actual application as it is implemented. Avoid committing private vehicle images, personal data, large generated files, or model weights without checking permissions and repository size.
 
 ## Getting started
 
 ### Prerequisites
 
-- Python 3.10 or later
 - Git
-- The Python packages listed in `requirements.txt` (to be added after confirming the actual imports used by the implementation)
+- Python (select and document the supported version when the implementation is established)
 
-### Clone
+### Clone the repository
 
 ```bash
 git clone https://github.com/techpremkumar/fake-number-plate-dedectdioni.git
 cd fake-number-plate-dedectdioni
 ```
 
-### Install dependencies
-
-Once `requirements.txt` has been populated with the project's actual dependencies:
-
-```bash
-python -m venv .venv
-```
+### Create a virtual environment
 
 Windows PowerShell:
 
 ```powershell
+python -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
 macOS / Linux:
 
 ```bash
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-Then install:
+### Install dependencies
 
-```bash
-python -m pip install -r requirements.txt
-```
+The actual runtime dependencies have not yet been identified from working source code. Add verified, pinned packages to `requirements.txt` before using `pip install -r requirements.txt`.
 
-### Run
+### Run the application
 
-The runnable entry point and exact command will be documented after the implementation is confirmed. No run command is advertised yet because the current Python files are empty.
+A run command will be added once a functional application entry point is implemented. The current Python files are empty, so the project does not yet have a runnable detection command.
 
-## Results and evaluation
+## Evaluation plan
 
-Add representative input images and corresponding output examples before publishing performance claims. Evaluation should report, at minimum:
+Before publishing model-performance claims, create a labelled test set and evaluate each stage separately:
 
-- Plate localization precision / recall or IoU-based metrics
-- OCR character or full-plate accuracy
-- Validation outcomes on clearly labelled genuine, invalid-format, and unknown samples
-- Failure cases such as blur, glare, low light, occlusion, and angled plates
+- **Plate localization:** precision, recall, and intersection over union (IoU).
+- **Text recognition:** character error rate and exact full-plate match rate.
+- **Validation:** correct handling of valid, invalid-format, and unknown examples.
+- **Robustness:** blur, glare, low light, occlusion, and angled camera views.
 
-Do not publish accuracy percentages until they are measured on a documented test set.
+Report the dataset composition, split strategy, evaluation method, and measured results. Do not publish unverified accuracy percentages.
 
 ## Responsible use
 
-- Use only images and vehicle-registration data that you are authorized to process.
-- Protect plate numbers and associated personal information.
-- Treat automated results as decision support, not definitive legal proof of fraud.
-- Keep a human-review path for uncertain or high-impact outcomes.
+- Process vehicle images and registration information only when authorized.
+- Protect number plates and any data that can identify vehicle owners.
+- Treat automated predictions as decision support, not definitive legal proof of fraud.
+- Route low-confidence or conflicting results to human review.
+- Apply access controls and sensible data-retention limits.
 
 ## Roadmap
 
-- [ ] Document the current detection and OCR implementation
-- [ ] Add reproducible dependency versions
-- [ ] Add a clear application entry point and usage example
-- [ ] Add sample images and output visualizations with appropriate permissions
-- [ ] Add automated tests for preprocessing and plate validation
-- [ ] Measure and document model performance
-- [ ] Add architecture and limitations documentation
+- [ ] Implement and document the plate-localization approach
+- [ ] Implement OCR and text normalization
+- [ ] Add configurable registration-format validation
+- [ ] Add authorized reference-data verification, if applicable
+- [ ] Create a reproducible dependency manifest
+- [ ] Add sample inputs and output examples that may be shared
+- [ ] Add unit tests and an end-to-end test
+- [ ] Evaluate accuracy and document limitations
+- [ ] Add a demonstration or screenshots
 
 ## Contributing
 
-Issues and pull requests are welcome. Please include reproducible steps, sample inputs that may be shared, and expected versus actual behavior.
+Issues and pull requests are welcome. Include reproducible steps, expected behavior, actual behavior, and sample data that may legally be shared.
 
 ## License
 
-No license has been declared yet. Add a license file before allowing others to reuse, modify, or distribute this project.
+No license has been added yet. Choose and add an appropriate license before inviting reuse or redistribution.
